@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>황준하 · xlntsmmr — Android Developer</title>
+<meta name="description" content="외부 하드웨어와 실시간으로 통신하는 Android 앱을 만드는 개발자 황준하(xlntsmmr)의 포트폴리오입니다.">
+<meta property="og:title" content="황준하 · xlntsmmr — Android Developer">
+<meta property="og:description" content="Bluetooth·TCP로 장비와 통신하는 현장용 Android 앱, 그리고 개인 프로젝트 한눈.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/profile.jpg">
+<meta name="theme-color" content="#F6F7F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1311'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='30' fill='%233DDC84'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol></svg>
+
+<!-- ============================================ 상단 바 (포트폴리오 ↔ 한눈) -->
+<header class="site-bar">
+  <div class="wrap">
+    <a class="sb-brand" href="./"><b>황준하</b><span>@xlntsmmr</span></a>
+    <nav class="sb-switch" aria-label="페이지 이동">
+      <a href="./" aria-current="page">포트폴리오</a>
+      <a href="hannun/">한눈</a>
+    </nav>
+    <div class="sb-right">
+      <nav class="sb-links" aria-label="섹션">
+        <a href="#experience">경력</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#stack">스택</a>
+        <a href="#about">소개</a>
+      </nav>
+      <a class="sb-gh" href="https://github.com/junha8070" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-gh"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================ 히어로 -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="badge rv"><i></i>ANDROID DEVELOPER · @xlntsmmr</p>
+      <h1 class="rv"><span class="ln">연결이 끊기지 않는</span><br><span class="ln"><span class="hl">앱</span>을 만듭니다.<span class="cursor" aria-hidden="true"></span></span></h1>
+      <p class="sub rv">Bluetooth·TCP로 측량 장비와 실시간 통신하는 <b>현장용 Android 앱</b>을 2023년부터 개발·유지보수하고 있습니다. 코드에서 끝내지 않고, 실제 장비와 현장에서 끝까지 확인합니다.</p>
+      <div class="cta rv">
+        <a class="btn solid" href="#projects">프로젝트 보기 <span class="arrow">→</span></a>
+        <a class="btn ghost" href="hannun/">개인 앱 ‘한눈’ 보기</a>
+      </div>
+      <div class="chips rv">
+        <span class="chip g">Java</span><span class="chip g">Kotlin</span><span class="chip g">Android</span><span class="chip g">Bluetooth</span><span class="chip g">TCP/IP</span><span class="chip g">Crashlytics</span>
+      </div>
+    </div>
+
+    <div class="hero-visual rv">
+      <figure class="photo">
+        <img src="assets/profile.jpg" alt="황준하 증명사진" width="354" height="472">
+        <figcaption>황준하 <span>Android Dev</span></figcaption>
+      </figure>
+      <div class="term" aria-hidden="true">
+        <div class="term-head"><i></i><i></i><i></i><span>junha.kt</span></div>
+<pre><span class="t-c">// 장비 ↔ 앱, 끝까지 확인합니다</span>
+<span class="t-k">val</span> junha = <span class="t-f">Developer</span>(
+  name  = <span class="t-s">"황준하"</span>,
+  role  = <span class="t-s">"Android Developer"</span>,
+  stack = <span class="t-f">listOf</span>(<span class="t-s">"Java"</span>, <span class="t-s">"Kotlin"</span>, <span class="t-s">"BT"</span>),
+  focus = <span class="t-s">"HW ↔ App"</span>
+)</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ 경력 -->
+<section class="sec" id="experience">
+  <div class="wrap">
+    <p class="label rv"><span class="num">01 /</span> Experience</p>
+    <h2 class="rv">경력<em>.</em></h2>
+    <p class="sec-lead rv">외부 하드웨어와 실시간으로 통신하는 앱에서, 연결·수신·처리·저장·화면 반영까지 이어지는 흐름을 맡아 왔습니다.</p>
+
+    <div class="exp-list">
+      <article class="exp card rv">
+        <div class="exp-when">
+          <b>2023.12 — 현재</b>
+          연구개발팀 · 서울
+          <div><span class="now">재직 중</span></div>
+        </div>
+        <div>
+          <h3>㈜유스콘</h3>
+          <p class="role">주임연구원 · Android 앱 개발</p>
+          <p class="desc">측량 장비(GNSS 수신기·Total Station)와 연동되는 현장용 Android 앱 <b>Terra Survey 2025</b>의 기능 개발과 유지보수를 맡고 있습니다.</p>
+          <ul>
+            <li><b>BluetoothSocket·TCP Socket</b>으로 외부 장비를 연결하고, 명령 전송·실시간 데이터 수신·연결 상태를 관리</li>
+            <li>Android <b>Service·Thread</b>로 장시간 통신을 UI와 분리하고, NMEA(GGA·GSV)를 파싱해 위치·위성 수·측위 상태를 반영</li>
+            <li>보정 데이터 서버(<b>NTRIP</b>)에서 RTCM을 받아 Bluetooth OutputStream으로 GNSS 수신기에 전달</li>
+            <li>장비 전환 후 생기던 <b>Bluetooth 재연결 문제</b>를 Service·Stream·Socket의 종료·재시작 흐름에서 찾아 보완하고, 실제 장비 모드 변경과 데이터 수신까지 재검증</li>
+            <li>제조사 SDK(AR 측설·사진 측량) 오류를 입력값·호출 순서로 비교해 Stack Trace·재현 영상과 함께 전달하고, 수정본을 야외에서 재검증</li>
+          </ul>
+          <div class="metric">
+            <div class="nums"><span class="from">168</span><span class="arrow">→</span><span class="to">12</span></div>
+            <p>Firebase Crashlytics 도입을 직접 제안·적용. 6~7월에 모은 오류 168개 항목을 정리·수정했고, 최신 버전 배포 후 같은 기준으로 확인된 항목은 12개였습니다.<span>* 크래시·사용자 제보·catch 예외를 합친 내부 관리 목록 기준</span></p>
+          </div>
+          <div class="chips">
+            <span class="chip">Java</span><span class="chip">Android SDK</span><span class="chip">BluetoothSocket</span><span class="chip">TCP/IP</span><span class="chip">Service</span><span class="chip">HandlerThread</span><span class="chip">NMEA</span><span class="chip">NTRIP/RTCM</span><span class="chip">Retrofit2</span><span class="chip">kSOAP2</span><span class="chip">SQLite</span><span class="chip">Crashlytics</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="exp card rv">
+        <div class="exp-when">
+          <b>2021.11 — 2022.06</b>
+          8개월 · 프리랜서
+        </div>
+        <div>
+          <h3>DN테크</h3>
+          <p class="role">외주 · Android 앱 개발</p>
+          <p class="desc">개발자 2명·디자이너 1명과 함께 Java 기반 Android 앱 프로토타입을 만들었습니다. 고객을 직접 만나 피드백을 받아 기능을 고치고, 디자인 요구사항은 대면으로 맞춰 가며 조율했습니다.</p>
+          <div class="chips">
+            <span class="chip">Java</span><span class="chip">Firebase Auth</span><span class="chip">Cloud Firestore</span><span class="chip">Realtime Database</span><span class="chip">Cloud Storage</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ 프로젝트 -->
+<section class="sec" id="projects" style="padding-top:24px">
+  <div class="wrap">
+    <p class="label rv"><span class="num">02 /</span> Projects</p>
+    <h2 class="rv">프로젝트<em>.</em></h2>
+    <p class="sec-lead rv">회사에서 맡은 현장용 앱과, 직접 기획부터 배포 준비까지 해 본 개인 앱입니다.</p>
+
+    <div class="feat">
+      <!-- Terra Survey 2025 -->
+      <article class="proj card rv">
+        <div>
+          <p class="tag">WORK · JAVA · BLUETOOTH · TCP/IP</p>
+          <h3>Terra Survey 2025<small>㈜유스콘 · 2023.12 —</small></h3>
+          <p class="desc">측량 장비와 Android 기기를 연결해 실시간 측량 데이터를 처리하고, 현장 측량·프로젝트·데이터 관리를 돕는 앱입니다.</p>
+          <ul>
+            <li>장비 통신과 VRS 보정 통신을 각각 Service·Thread로 분리</li>
+            <li>REST(Retrofit2)로 앱 버전 확인·APK 다운로드, SOAP(kSOAP2)로 라이선스·측량 데이터 연동</li>
+            <li>SQLite에 저장한 측량 데이터를 Naver Map·CAD 기능과 연동</li>
+          </ul>
+          <div class="chips">
+            <span class="chip g">Java</span><span class="chip">Service</span><span class="chip">Thread</span><span class="chip">REST</span><span class="chip">SOAP</span><span class="chip">SQLite</span><span class="chip">SDK(AAR)</span>
+          </div>
+          <p class="note">회사 앱이라 화면 대신 구조도로 소개합니다.</p>
+        </div>
+        <div class="visual">
+          <div class="arch" role="img" aria-label="Terra Survey 2025 구조: 측량 장비는 Bluetooth로 Android Service와 Thread에 연결되고, VRS 서버는 TCP/IP로 RTCM 보정 데이터를 GNSS 수신기에 전달하며, 앱은 REST와 SOAP로 서버와 연동">
+            <div class="arch-row">
+              <span>DEVICE · 장비 통신</span>
+              <div class="flow"><b class="node">측량 장비</b><i>→</i><b class="node g">Bluetooth</b><i>→</i><b class="node d">Service</b><i>→</i><b class="node d">Thread</b></div>
+            </div>
+            <div class="arch-row">
+              <span>VRS · 위치 보정</span>
+              <div class="flow"><b class="node">VRS 서버</b><i>→</i><b class="node g">TCP/IP</b><i>→</i><b class="node d">RTCM</b><i>→</i><b class="node">GNSS 수신기</b></div>
+            </div>
+            <div class="arch-row">
+              <span>SERVER · 데이터 연동</span>
+              <div class="flow"><b class="node">Android 앱</b><i>→</i><b class="node g">REST · SOAP</b><i>→</i><b class="node">서버 데이터</b></div>
+            </div>
+            <div class="arch-row">
+              <span>GNSS · 실시간 처리</span>
+              <div class="flow"><b class="node">NMEA 수신</b><i>→</i><b class="node">GGA·GSV 파싱</b><i>→</i><b class="node g">Fix 상태 판별</b><i>→</i><b class="node">UI 반영</b></div>
+            </div>
+            <div class="arch-foot"><span><b>BT</b> 장비 전환 재연결 보완</span><span><b>SDK</b> 제조사 오류 재현·재검증</span><span><b>168→12</b> 오류 정리</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 한눈 -->
+      <article class="proj card rv">
+        <div>
+          <p class="tag">PERSONAL · KOTLIN MULTIPLATFORM · COMPOSE</p>
+          <h3>한눈<small>개인 프로젝트 · Android · macOS · Windows</small></h3>
+          <p class="desc">한국투자증권 Open API로 내 계좌와 관심 종목을 조회하는 앱입니다. 공용 코드 하나로 Android와 데스크톱(macOS·Windows)을 함께 만들었습니다.</p>
+          <ul>
+            <li>개발자 서버 없이 내 기기가 증권사와 직접 통신하고, 주문 기능은 아예 넣지 않음</li>
+            <li>API 키는 AES-256-GCM으로 암호화하고, 암호화 키는 OS 키 저장소(키체인·자격 증명 관리자·Keystore)에 보관</li>
+            <li>같은 와이파이에서 QR 한 번으로 기기끼리 암호화 동기화</li>
+            <li>문제가 생긴 버전은 개발자 서명(ECDSA)이 확인된 상태 파일로만 안내</li>
+          </ul>
+          <div class="chips">
+            <span class="chip g">Kotlin</span><span class="chip g">Compose Multiplatform</span><span class="chip">KMP</span><span class="chip">AES-256-GCM</span><span class="chip">Keychain</span><span class="chip">ECDSA</span>
+          </div>
+          <a class="more" href="hannun/">한눈 소개 페이지 <span class="arrow">→</span></a>
+        </div>
+        <div class="visual">
+          <figure class="shot">
+            <img src="hannun/assets/d-hero.webp" alt="한눈 데스크톱 홈 화면 (예시 데이터)">
+            <div class="platforms"><span>Android</span><span>macOS</span><span>Windows</span></div>
+          </figure>
+        </div>
+      </article>
+    </div>
+
+    <div class="more-head rv">
+      <h3>학교·개인 프로젝트</h3>
+      <p class="mono">2020 — 2023 · Android · Java</p>
+    </div>
+    <div class="grid">
+      <a class="mini card rv" href="https://github.com/junha8070/ROF" target="_blank" rel="noopener">
+        <div class="top"><span>2023.09 — 11</span><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-gh"/></svg></div>
+        <h4>ROF</h4>
+        <p>할 일을 3단계로 관리하는 Todo 앱. 추가·수정·삭제를 BottomSheet 하나로 모듈화했습니다.</p>
+        <div class="chips"><span class="chip">ViewModel</span><span class="chip">SQLite</span><span class="chip">Remote Config</span><span class="chip">Crashlytics</span></div>
+      </a>
+      <a class="mini card rv" href="https://github.com/junha8070/GoWork" target="_blank" rel="noopener">
+        <div class="top"><span>2022.03 — 12</span><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-gh"/></svg></div>
+        <h4>GoWork</h4>
+        <p>아르바이트 수당 계산 앱. 카카오 주소 API와 게시판·댓글을 한 화면에 묶은 Multi View를 만들었습니다.</p>
+        <div class="chips"><span class="chip">ViewModel</span><span class="chip">LiveData</span><span class="chip">Retrofit</span><span class="chip">Firestore</span></div>
+      </a>
+      <a class="mini card rv" href="https://github.com/WalgWalg/WalgWalg-front_android" target="_blank" rel="noopener">
+        <div class="top"><span>2022.09 — 12</span><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-gh"/></svg></div>
+        <h4>WalgWalg</h4>
+        <p>산책로 추천 앱(팀). 게시판 CRUD·좋아요·검색과 마이페이지를 맡았고, ConstraintLayout으로 해상도 대응을 했습니다.</p>
+        <div class="chips"><span class="chip">Retrofit</span><span class="chip">RecyclerView</span><span class="chip">Material</span></div>
+      </a>
+      <a class="mini card rv" href="https://github.com/junha8070/BICA" target="_blank" rel="noopener">
+        <div class="top"><span>2022.03 — 06</span><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-gh"/></svg></div>
+        <h4>BICA</h4>
+        <p>명함 관리 앱. zxing으로 명함 QR 공유를, BroadcastReceiver로 전화 수신 시 명함 띄우기를 구현했습니다.</p>
+        <div class="chips"><span class="chip">zxing</span><span class="chip">BroadcastReceiver</span><span class="chip">Firestore</span></div>
+      </a>
+      <a class="mini card rv" href="https://github.com/junha8070/KNU_Matching" target="_blank" rel="noopener">
+        <div class="top"><span>2021.09 — 12</span><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-gh"/></svg></div>
+        <h4>KATCHING</h4>
+        <p>강남대 학우 팀원 모집 앱. 재학생 인증, 첨부파일 게시판, 대외활동 API의 XML 파싱을 맡았습니다.</p>
+        <div class="chips"><span class="chip">Firebase</span><span class="chip">XmlPullParser</span><span class="chip">Fragment</span></div>
+      </a>
+      <a class="mini card rv" href="https://github.com/junha8070/COVID_CI_Application" target="_blank" rel="noopener">
+        <div class="top"><span>2020.09 — 12</span><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-gh"/></svg></div>
+        <h4>COVID_CI</h4>
+        <p>코로나 종합정보 앱. 첫 프로젝트로, 이후 Fragment와 GitHub 협업을 익히는 출발점이 됐습니다.</p>
+        <div class="chips"><span class="chip">Java</span><span class="chip">Activity</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ 기술 스택 -->
+<section class="sec stack" id="stack">
+  <div class="wrap">
+    <p class="label rv"><span class="num">03 /</span> Stack</p>
+    <h2 class="rv">기술 스택<em>.</em></h2>
+    <p class="sec-lead rv">실무는 Java로, 개인 앱 한눈은 Kotlin·Compose Multiplatform으로 만들었습니다.</p>
+    <div class="stack-grid">
+      <div class="cat rv"><h3>Android</h3><ul>
+        <li class="main"><i></i>Java</li><li class="main"><i></i>Android SDK</li><li class="main"><i></i>Service · Thread</li><li><i></i>Kotlin</li><li><i></i>Compose Multiplatform</li><li><i></i>ViewModel · LiveData</li>
+      </ul></div>
+      <div class="cat rv"><h3>통신 · 장비</h3><ul>
+        <li class="main"><i></i>Bluetooth Socket</li><li class="main"><i></i>TCP/IP Socket</li><li class="main"><i></i>NMEA · GNSS</li><li><i></i>NTRIP · RTCM</li><li><i></i>제조사 SDK (AAR)</li>
+      </ul></div>
+      <div class="cat rv"><h3>서버 · 데이터</h3><ul>
+        <li class="main"><i></i>Retrofit2 · OkHttp</li><li class="main"><i></i>REST API</li><li><i></i>kSOAP2 · SOAP</li><li class="main"><i></i>SQLite</li><li><i></i>Firebase</li>
+      </ul></div>
+      <div class="cat rv"><h3>품질 · 도구</h3><ul>
+        <li class="main"><i></i>Firebase Crashlytics</li><li><i></i>Git · GitHub</li><li><i></i>Android Studio</li><li><i></i>Figma</li><li><i></i>SQLD</li>
+      </ul></div>
+    </div>
+    <p class="stack-note rv"><i></i>실무에서 주로 쓰는 기술</p>
+  </div>
+</section>
+
+<!-- ============================================ 소개 -->
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="body">
+      <p class="label rv"><span class="num">04 /</span> About</p>
+      <h2 class="rv">소개<em>.</em></h2>
+      <p class="rv">개발 PC에서는 정상인데, <b>장비를 바꾸거나 현장 조건이 달라질 때만</b> 나타나는 문제를 여러 번 겪었습니다. 그래서 코드와 로그뿐 아니라 Service·Socket 상태, 수신 데이터, 저장 결과, 실제 장비 동작을 함께 봅니다.</p>
+      <p class="rv">연결 표시가 들어왔다고 성공으로 치지 않습니다. 명령을 보낸 뒤 <b>장비가 실제로 바뀌었는지, 데이터가 다시 들어오는지</b>까지 확인합니다. 외부 SDK 문제도 앱에서 볼 수 있는 범위와 제조사가 볼 범위를 나눠, 재현할 수 있는 자료로 전달합니다.</p>
+      <p class="rv">실무는 Java로 해 왔고, 개인 앱 <b>한눈</b>을 만들면서 Kotlin과 Compose Multiplatform으로 범위를 넓히고 있습니다.</p>
+    </div>
+    <div class="facts">
+      <div class="fact card rv"><span>Android 실무</span><b>2023.12<em>~</em></b><p>㈜유스콘 연구개발팀</p></div>
+      <div class="fact card rv"><span>앱 안정화</span><b>168 <em>→</em> 12</b><p>내부 관리 오류 항목</p></div>
+      <div class="fact card rv"><span>학력</span><b>강남대학교</b><p>소프트웨어학과 졸업 · 2023</p></div>
+      <div class="fact card rv"><span>자격</span><b>SQLD</b><p>한국데이터산업진흥원 · 2022</p></div>
+      <div class="fact card wide rv" id="gh-fact" hidden><span>GitHub</span><b><em id="gh-repos">–</em> 공개 저장소</b><p>github.com/junha8070</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ 연락 -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="label rv">05 / Contact</p>
+    <h2 class="rv">함께 만들 팀을<br>찾고 있습니다.</h2>
+    <p class="sec-lead rv">장비와 연결되는 앱, 오래 켜져 있어야 하는 앱을 만드는 팀이라면 이야기 나누고 싶습니다.</p>
+    <div class="cta rv">
+      <a class="btn solid" href="mailto:junha5021301@kakao.com">메일 보내기 <span class="arrow">→</span></a>
+      <a class="btn ghost" href="https://github.com/junha8070" target="_blank" rel="noopener">GitHub 보기</a>
+    </div>
+    <p class="mail rv"><a href="mailto:junha5021301@kakao.com">junha5021301@kakao.com</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="who"><b>황준하</b><span>xlntsmmr · Android Developer</span></div>
+    <nav aria-label="바로가기">
+      <a href="hannun/">한눈</a>
+      <a href="https://github.com/junha8070" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:junha5021301@kakao.com">Email</a>
+    </nav>
+    <p class="copy">© <span id="year">2026</span> Hwang Junha. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
