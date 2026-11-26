@@ -24,21 +24,17 @@ python3 -m http.server 8000
 
 > 나중에 `junha8070.github.io` 저장소를 만들어 이 파일들을 옮기면 주소가 `https://junha8070.github.io/` 로 짧아져요. 경로는 전부 상대경로라 고칠 곳이 없어요.
 
-## 한눈 다운로드 버튼 켜기
+## 한눈 다운로드
 
-지금은 설치 파일을 올리지 않아서 버튼이 "준비 중"으로 보여요.
+| 플랫폼 | 링크 |
+|---|---|
+| macOS | `https://github.com/junha8070/XlntSmmr/releases/latest/download/Hannun-mac.dmg` |
+| Windows | `https://github.com/junha8070/XlntSmmr/releases/latest/download/Hannun-windows-setup.exe` |
+| Android | `https://play.google.com/store/apps/details?id=com.xlntsmmr.invest` |
 
-1. 설치 파일을 GitHub Releases에 올려요. 파일 이름은 버전 없이 고정해 두면 편해요 (`Hannun.dmg`, `Hannun.msi`).
-2. `hannun/index.html`에서 `HANNUN_DOWNLOADS`를 찾아 주소를 넣어요.
-
-```js
-const HANNUN_DOWNLOADS = {
-  mac: "https://github.com/junha8070/hannun/releases/latest/download/Hannun.dmg",
-  win: ""   // Windows 파일이 생기면 여기에
-};
-```
-
-주소가 들어간 버튼만 켜지고, 빈 칸은 계속 "준비 중"으로 보여요. 첫 화면 버튼은 접속한 컴퓨터가 Windows인지 Mac인지 보고 알맞은 쪽을 보여 줘요.
+- 설치 파일은 이 저장소의 **Releases**에 올려요. 파일 이름을 위와 똑같이(`Hannun-mac.dmg`, `Hannun-windows-setup.exe`) 두면 새 버전을 올려도 페이지는 고칠 필요가 없어요.
+- 주소는 `hannun/index.html`의 `HANNUN_DOWNLOADS`에 있어요. 비워 두면 그 버튼은 "준비 중"으로 보여요.
+- 첫 화면 버튼은 접속 기기에 맞춰 바뀌어요 (Android → Google Play, Windows → exe, 그 밖 → dmg).
 
 ## 올리면 안 되는 것
 
