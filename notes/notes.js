@@ -11,7 +11,7 @@
   const RAW = `https://raw.githubusercontent.com/${CFG.owner}/${CFG.repo}/${CFG.branch}/`;
   const REPO_URL = `https://github.com/${CFG.owner}/${CFG.repo}`;
   const CACHE_KEY = "xlnt-notes-tree-v1";
-  const CACHE_MS = 3 * 60 * 1000;           // 3분 동안은 목록을 다시 받지 않음 (GitHub 요청 한도 아끼기)
+  const CACHE_MS = 60 * 1000;               // 1분 동안은 목록을 다시 받지 않음 (GitHub 요청 한도 아끼기)
   const SKIP_DIRS = new Set(["vendor", "assets", "images", "img"]);
 
   const $ = (id) => document.getElementById(id);
@@ -27,14 +27,17 @@
   const pageBase = new URL("../", location.href);            // 사이트 루트 (…/XlntSmmr/)
 
   let cats = [];            // [{ key, label, notes:[{ path, file, slug, title, date }] }]
+  let pathMap = new Map();  // NFC 경로 → 저장소의 실제 경로 (옵시디언 ![[이미지]] 찾기용)
+  let fromCache = false;
   let current = { cat: null, slug: null };
   const textCache = new Map();
 
   /* ---------- 1. 목록 읽기 ---------- */
-  async function loadTree() {
+  async function loadTree(force) {
     let cached = null;
+    fromCache = false;
     try { cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null"); } catch (e) {}
-    if (cached && Date.now() - cached.t < CACHE_MS) return cached.paths;
+    if (!force && cached && Date.now() - cached.t < CACHE_MS) { fromCache = true; return cached.paths; }
     try {
       const r = await fetch(TREE_API, { headers: { Accept: "application/vnd.github+json" } });
       if (!r.ok) throw Object.assign(new Error("tree " + r.status), { status: r.status });
@@ -53,6 +56,7 @@
   }
 
   function buildCats(paths) {
+    pathMap = new Map(paths.map((p) => [nfc(p), p]));
     const map = new Map();
     for (const raw of paths) {
       const p = nfc(raw);
@@ -93,6 +97,40 @@
       if (i > 0) meta[line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim().replace(/^["']|["']$/g, "");
     });
     return { meta, body: src.slice(m[0].length) };
+  }
+
+  /* 옵시디언 문법 지원: ![[이미지.png]], ![[이미지.png|300]], [[다른 노트]], [[다른 노트|보일 글자]] */
+  function resolveFile(name, note) {
+    const n = nfc(name.trim()).replace(/^\.?\//, "");
+    const dir = nfc(note.path).split("/").slice(0, -1).join("/");
+    for (const key of [`${dir}/${n}`, `${CFG.root}/${n}`]) if (pathMap.has(key)) return pathMap.get(key);
+    for (const [k, v] of pathMap) if (k.startsWith(CFG.root + "/") && k.endsWith("/" + n)) return v;
+    return null;
+  }
+  function findNote(name) {
+    const n = nfc(name.trim()).replace(/\.md$/i, "");
+    for (const c of cats) { const hit = c.notes.find((x) => nfc(x.slug) === n || nfc(x.title) === n); if (hit) return { c, hit }; }
+    return null;
+  }
+  function convertWiki(body, note) {
+    const parts = body.split(/(```[\s\S]*?```|~~~[\s\S]*?~~~)/g);       // 코드 블록 안은 건드리지 않음
+    return parts.map((chunk, i) => {
+      if (i % 2) return chunk;
+      chunk = chunk.replace(/!\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g, (m, name, opt) => {
+        const raw = resolveFile(name, note);
+        if (!raw) return m;
+        const url = new URL(enc(raw), pageBase).href;
+        const label = name.replace(/\.[a-z0-9]+$/i, "").trim();
+        if (/\.md$/i.test(raw)) { const f = findNote(name); return f ? `[${label}](${hashOf(f.c.key, f.hit.slug)})` : m; }
+        const w = opt && /^\s*\d+(x\d+)?\s*$/i.test(opt) ? parseInt(opt, 10) : 0;
+        return w ? `<img src="${url}" alt="${escapeHtml(label)}" width="${w}">` : `![${label.replace(/[\[\]]/g, "")}](${url})`;
+      });
+      chunk = chunk.replace(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]/g, (m, name, text) => {
+        const f = findNote(name);
+        return f ? `[${(text || f.hit.title).trim()}](${hashOf(f.c.key, f.hit.slug)})` : (text || name);
+      });
+      return chunk;
+    }).join("");
   }
 
   function titleOf(meta, body, fallback) {
@@ -193,10 +231,11 @@
     renderState("불러오는 중", "", true);
     try {
       const text = await fetchText(note.path);
-      const { meta, body } = splitFrontMatter(text);
+      let { meta, body } = splitFrontMatter(text);
       note.title = titleOf(meta, body, note.title);
       note.date = meta.date || note.date;
       const md = makeParser(note.path);
+      body = convertWiki(body, note);
       // 본문에 "# 제목"이 없으면 제목을 위에 붙여 줌
       const hasH1 = /^#\s+/m.test(body);
       const html = DOMPurify.sanitize(md.parse(hasH1 ? body : `# ${note.title}\n\n${body}`), { ADD_ATTR: ["target"] });
@@ -246,8 +285,18 @@
   }
   function go(catKey) { location.hash = hashOf(catKey); }
 
-  function route() {
+  let refreshed = false;
+  async function refreshIfMissing(h) {
+    if (refreshed || !fromCache) return false;
+    const cat = cats.find((c) => c.key === h.cat);
+    if (h.cat && cat && (!h.slug || cat.notes.some((n) => n.slug === h.slug))) return false;
+    refreshed = true;
+    try { cats = buildCats(await loadTree(true)); return true; } catch (e) { return false; }
+  }
+
+  async function route() {
     const h = parseHash();
+    if ((h.cat || h.slug) && await refreshIfMissing(h)) current.cat = null;
     const cat = cats.find((c) => c.key === h.cat) || cats[0];
     if (!cat) return;
     const catChanged = current.cat !== cat.key;
